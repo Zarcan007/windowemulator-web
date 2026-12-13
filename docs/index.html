@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111622">
+    <meta name="description" content="Windows uygulamalarını tarayıcıdan, geçici ve izole bir Wine masaüstünde çalıştırın.">
+    <title>WindowEmulator Web — Windows uygulamaları, tarayıcınızda</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="WindowEmulator ana sayfa">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span>WindowEmulator</span>
+      </a>
+      <nav aria-label="Ana menü">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#uyumluluk">Uyumluluk</a>
+        <a class="nav-cta" href="#kurulum">Kurulum</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse"></span> AÇIK KAYNAKLI WEB MVP · v0.1.0</p>
+          <h1>Windows uygulamalarını<br><span>tarayıcında çalıştır.</span></h1>
+          <p class="lead">EXE dosyanı yükle, geçici bir masaüstü oturumu aç ve telefonundan, tabletinden ya da bilgisayarından bağlan.</p>
+          <div class="actions">
+            <a class="button primary" href="#kurulum">Kendi sunucunda başlat <span aria-hidden="true">↗</span></a>
+            <a class="button quiet" href="https://github.com/Zarcan007/windowemulator-web">GitHub deposu</a>
+          </div>
+          <p class="fineprint">Bu tanıtım sitesi uygulamanın kendisi değildir. EXE çalıştırmak için Docker destekli kendi Linux sunucunu kurman gerekir.</p>
+        </div>
+        <div class="preview" aria-label="Uygulama oturumu önizlemesi">
+          <div class="preview-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>windowemulator · uzak masaüstü</span>
+            <span class="secure"><span aria-hidden="true">●</span> özel oturum</span>
+          </div>
+          <div class="preview-screen">
+            <div class="desktop-icon"><span class="folder" aria-hidden="true">▰</span><span>Bu Bilgisayar</span></div>
+            <div class="desktop-icon"><span class="folder" aria-hidden="true">▰</span><span>program.exe</span></div>
+            <div class="app-window">
+              <div class="app-title"><span>Windows uygulaması</span><span>— □ ×</span></div>
+              <div class="app-content"><span class="app-symbol">W</span><strong>Uzak oturum hazır</strong><span>Uygulaman masaüstünde çalışıyor.</span></div>
+            </div>
+            <div class="taskbar"><span>⊞</span><span>▣</span><span class="clock">Geçici masaüstü</span></div>
+          </div>
+          <div class="preview-caption"><span class="live-dot"></span> Tarayıcı üzerinden noVNC bağlantısı</div>
+        </div>
+      </section>
+
+      <section class="facts" aria-label="Temel özellikler">
+        <div><strong>Her cihaz</strong><span>Modern tarayıcı yeterli</span></div>
+        <div><strong>İzole oturum</strong><span>Uygulama başına geçici container</span></div>
+        <div><strong>2 saat</strong><span>Otomatik oturum süresi</span></div>
+        <div><strong>DirectX*</strong><span>Wine uyumluluk katmanı</span></div>
+      </section>
+
+      <section class="section" id="ozellikler">
+        <div class="section-heading">
+          <p class="eyebrow">NASIL ÇALIŞIR?</p>
+          <h2>Tarayıcıdan masaüstüne,<br>üç adımda.</h2>
+        </div>
+        <div class="steps">
+          <article><span class="step-number">01</span><h3>Sunucunu kur</h3><p>Docker ve HTTPS olan bir Linux x86_64 sunucusunda projeyi çalıştır. Erişim parolanı kendin belirlersin.</p></article>
+          <article><span class="step-number">02</span><h3>EXE dosyanı yükle</h3><p>Özel web arayüzünden 50 MB’a kadar Windows programı yükle. Her oturum ayrı ve ağdan yalıtılmış açılır.</p></article>
+          <article><span class="step-number">03</span><h3>Uygulamayı kullan</h3><p>Uzak masaüstü tarayıcıya aktarılır. İşin bitince oturumu durdur; container ve yüklenen dosyalar silinir.</p></article>
+        </div>
+      </section>
+
+      <section class="compat" id="uyumluluk">
+        <div>
+          <p class="eyebrow">UYUMLULUK HAKKINDA</p>
+          <h2>DirectX desteği,<br>uyumluluk katmanı ile.</h2>
+          <p>Wine, Direct3D çağrılarını çevirir; Windows’un yerel DirectX’i değildir. VKD3D ve Vulkan bileşenleri dahildir. Sonuç uygulamaya, sunucunun GPU/driver desteğine ve grafik API’sine bağlıdır; her oyun veya program çalışmayabilir.</p>
+        </div>
+        <aside>
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <div><strong>Önemli sınırlar</strong><p>İnternet/LAN erişimi kapalıdır. Tek seferde bir oturum çalışır. Donanım hızlandırması garanti edilmez; varsayılan yazılım çizimi yavaş olabilir. Güvenmediğin EXE’leri yükleme.</p></div>
+        </aside>
+      </section>
+
+      <section class="setup" id="kurulum">
+        <div class="section-heading">
+          <p class="eyebrow">KENDİ SUNUCUNDA ÇALIŞTIR</p>
+          <h2>Kontrol sende.</h2>
+          <p>Pages yalnızca bu statik bilgilendirme sayfasını sunar. Container ve EXE oturumları için aşağıdaki kurulumu kendi Linux sunucunda tamamla.</p>
+        </div>
+        <div class="setup-card">
+          <div class="setup-card-top"><span>Ubuntu · Docker Compose</span><a href="https://github.com/Zarcan007/windowemulator-web/blob/main/README.md">Tam rehber ↗</a></div>
+          <pre><code>git clone https://github.com/Zarcan007/windowemulator-web.git
+cd windowemulator-web
+cp .env.example .env
+# .env içinde güçlü parola ve mutlak oturum yolu belirle
+docker build -t windowemulator-runner:0.1.0 -f runner/Dockerfile runner
+docker compose build web
+docker compose up -d</code></pre>
+          <p class="setup-warning">İnternete açmadan önce HTTPS reverse proxy kur. Docker socket erişimi ana makinede geniş yetki verir; özel ve güncel bir sunucu kullan.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">W</span><span>WindowEmulator</span></a>
+      <span>İlk sürüm · v0.1.0</span>
+      <a href="https://github.com/Zarcan007/windowemulator-web">GitHub’da kaynak kodu</a>
+    </footer>
+  </body>
+</html>

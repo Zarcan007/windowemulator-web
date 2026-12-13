@@ -2,6 +2,10 @@
 
 A browser-based, single-user Windows app sandbox. Upload an `.exe` and use its remote desktop from a phone, tablet, or computer.
 
+## Project page
+
+The static introduction and setup guide is published with GitHub Pages at <https://zarcan007.github.io/windowemulator-web/>. GitHub Pages hosts the documentation only; the EXE runner and session API must run on your own Docker-enabled Linux server.
+
 ## Requirements
 
 - A dedicated Linux x86_64 host with Docker Engine and Docker Compose.
