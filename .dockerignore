@@ -1,0 +1,7 @@
+.git
+.env
+node_modules
+sessions
+test
+README.md
+RELEASE_NOTES.md

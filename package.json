@@ -1,0 +1,16 @@
+{
+  "name": "windowemulator-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A private, browser-accessible Windows app compatibility sandbox",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dockerode": "^4.0.2",
+    "express": "4.21.2",
+    "http-proxy": "1.18.1",
+    "multer": "2.0.2"
+  }
+}

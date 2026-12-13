@@ -1,0 +1,18 @@
+services:
+  web:
+    container_name: windowemulator-web
+    build: .
+    restart: unless-stopped
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:?Set APP_PASSWORD in .env}
+      PORT: 8080
+      DATA_DIR: /data/sessions
+      HOST_DATA_DIR: ${HOST_DATA_DIR:?Set HOST_DATA_DIR in .env}
+      RUNNER_IMAGE: windowemulator-runner:0.1.0
+      APP_CONTAINER_NAME: windowemulator-web
+      SESSION_TTL_MS: 7200000
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${HOST_DATA_DIR:?Set HOST_DATA_DIR in .env}:/data/sessions

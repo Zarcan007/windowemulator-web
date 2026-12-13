@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <title>WindowEmulator</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <p class="eyebrow">PRIVATE WINDOWS APP SANDBOX</p>
+        <h1>WindowEmulator</h1>
+        <p class="intro">Run a Windows <code>.exe</code> in a temporary remote desktop, from your browser.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="launch-title">
+        <h2 id="launch-title">Start a session</h2>
+        <form id="launch-form">
+          <input name="username" type="hidden" autocomplete="username" value="operator">
+          <label for="password">Access password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <label for="executable">Windows executable (.exe, up to 50 MB)</label>
+          <input id="executable" name="executable" type="file" accept=".exe,application/x-msdownload" required>
+          <button type="submit">Upload and run</button>
+        </form>
+        <p id="status" role="status" aria-live="polite"></p>
+        <p class="notice">Only run software you trust. Programs have no network access; session files are deleted when the session ends.</p>
+      </section>
+
+      <section id="desktop-panel" class="panel desktop-panel" aria-labelledby="desktop-title" hidden>
+        <div class="desktop-heading">
+          <h2 id="desktop-title">Remote desktop</h2>
+          <button id="stop-button" class="secondary" type="button">Stop session</button>
+        </div>
+        <iframe id="desktop" title="Remote Windows desktop" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+        <p class="notice">The desktop is temporary and will stop automatically after two hours.</p>
+      </section>
+
+      <footer>DirectX uses Wine compatibility translation; performance and game compatibility depend on the host's available graphics support.</footer>
+    </main>
+  </body>
+</html>

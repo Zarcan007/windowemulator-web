@@ -1,0 +1,161 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #10131b;
+  color: #eef1f7;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: radial-gradient(ellipse at 50% 0, #202b42 0, #10131b 45rem);
+}
+
+.shell {
+  width: min(100% - 2rem, 1100px);
+  margin: 0 auto;
+  padding: 4rem 0 2rem;
+}
+
+header {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  color: #9cbaff;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+h1 {
+  margin: .4rem 0;
+  font-size: clamp(2.2rem, 8vw, 4rem);
+  letter-spacing: -.05em;
+}
+
+h2 {
+  margin: 0 0 1.25rem;
+}
+
+.intro,
+footer,
+.notice {
+  color: #aeb8ca;
+  line-height: 1.6;
+}
+
+.panel {
+  padding: clamp(1.2rem, 4vw, 2rem);
+  margin: 1.25rem 0;
+  border: 1px solid #30394b;
+  border-radius: 1rem;
+  background: #171d29;
+  box-shadow: 0 1rem 3rem #0003;
+}
+
+form {
+  display: grid;
+  gap: .75rem;
+  max-width: 34rem;
+}
+
+label {
+  margin-top: .5rem;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+input,
+button {
+  min-height: 2.8rem;
+  border: 1px solid #46536a;
+  border-radius: .55rem;
+  color: inherit;
+  background: #101520;
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  padding: .6rem .75rem;
+}
+
+button {
+  padding: .65rem 1rem;
+  border: 0;
+  background: #6391ff;
+  color: #08101f;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+button:hover {
+  background: #86aaff;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+button.secondary {
+  border: 1px solid #56647a;
+  background: transparent;
+  color: #eef1f7;
+}
+
+#status {
+  min-height: 1.5rem;
+  color: #bbceff;
+}
+
+.notice {
+  font-size: .88rem;
+}
+
+.desktop-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.desktop-heading h2 {
+  margin: 0;
+}
+
+iframe {
+  display: block;
+  width: 100%;
+  height: min(68vh, 760px);
+  margin-top: 1rem;
+  border: 1px solid #46536a;
+  border-radius: .5rem;
+  background: #080a0f;
+}
+
+footer {
+  padding: 1rem .25rem;
+  font-size: .85rem;
+}
+
+@media (max-width: 540px) {
+  .shell {
+    padding-top: 2rem;
+  }
+
+  .desktop-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  iframe {
+    height: 58vh;
+  }
+}
