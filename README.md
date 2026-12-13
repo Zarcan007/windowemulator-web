@@ -4,7 +4,7 @@ A browser-based, single-user Windows app sandbox. Upload an `.exe` and use its r
 
 ## Project page
 
-The static introduction and setup guide is published with GitHub Pages at <https://zarcan007.github.io/windowemulator-web/>. GitHub Pages hosts the documentation only; the EXE runner and session API must run on your own Docker-enabled Linux server.
+The static introduction and setup guide is in `docs/`, with an automated Pages deployment workflow. GitHub Pages is not enabled for this repository yet, so the public URL is not live. To enable it, the repository owner must make this repository public (or use a GitHub plan that supports Pages from private repositories) and select **Settings → Pages → Build and deployment → GitHub Actions**. The next workflow run publishes <https://zarcan007.github.io/windowemulator-web/>. This page hosts documentation only; the EXE runner and session API must run on your own Docker-enabled Linux server.
 
 ## Requirements
 
